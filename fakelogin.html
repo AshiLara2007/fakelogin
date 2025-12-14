@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enhanced Login Page</title>
+    <title>User Registration</title>
     
     <style>
-        /* --- CSS STYLES --- */
+        /* --- CSS STYLES (Adjusted for Registration) --- */
         
-        /* 1. BACKGROUND IMAGE & OVERLAY */
+        /* 1. BACKGROUND IMAGE & OVERLAY (Using the same style) */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
@@ -17,14 +17,12 @@
             align-items: center;
             height: 100vh;
             
-            /* Background Image Setup */
             background-image: url('https://images.unsplash.com/photo-1517457210348-180778db177d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzMDAzMjh8MHwxfHNlYXJjaHwxfHxjaXR5JTIwbmV0d29ya3xlbnwwfHx8fDE3MDkwMjcyMDh8MA&ixlib=rb-4.0.3&q=80&w=1920'); 
             background-size: cover;
             background-position: center;
-            position: relative; /* Needed for the overlay */
+            position: relative;
         }
         
-        /* Background Overlay for readability */
         body::before {
             content: '';
             position: absolute;
@@ -32,31 +30,29 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background-color: rgba(0, 0, 0, 0.4); /* Dark transparency */
-            z-index: 1; /* Place overlay behind the login box */
+            background-color: rgba(0, 0, 0, 0.5); /* Slightly darker overlay for register */
+            z-index: 1;
         }
 
-        /* 2. LOGIN BOX ENHANCEMENTS */
-        .login-container {
-            background-color: rgba(255, 255, 255, 0.95); /* Slightly transparent white box */
+        /* 2. REGISTRATION BOX ENHANCEMENTS */
+        .register-container {
+            background-color: rgba(255, 255, 255, 0.95);
             padding: 40px;
-            border-radius: 12px; /* Smoother corners */
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); /* Stronger shadow */
-            width: 320px;
-            z-index: 2; /* Ensure login box is above the overlay */
-            transform: translateY(0);
-            transition: transform 0.3s ease-in-out;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            width: 350px; /* Slightly wider for more fields */
+            z-index: 2;
         }
 
         h2 {
             text-align: center;
             margin-bottom: 25px;
             color: #1a1a1a;
-            font-size: 24px;
+            font-size: 26px;
         }
 
         .input-group {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         label {
@@ -67,6 +63,7 @@
         }
 
         input[type="text"],
+        input[type="email"],
         input[type="password"] {
             width: 100%;
             padding: 12px;
@@ -77,30 +74,29 @@
             transition: border-color 0.3s;
         }
         
-        input[type="text"]:focus,
-        input[type="password"]:focus {
-            border-color: #007bff;
+        input:focus {
+            border-color: #28a745; /* Green focus color for registration */
             outline: none;
-            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+            box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
         }
 
 
         button {
             width: 100%;
             padding: 12px;
-            background-color: #007bff;
+            background-color: #28a745; /* Green button for creation/success */
             color: white;
             border: none;
             border-radius: 6px;
             cursor: pointer;
-            font-size: 17px;
+            font-size: 18px;
             font-weight: bold;
-            margin-top: 15px;
+            margin-top: 20px;
             transition: background-color 0.3s, transform 0.1s;
         }
 
         button:hover {
-            background-color: #0056b3;
+            background-color: #1e7e34;
             transform: translateY(-1px);
         }
 
@@ -128,58 +124,85 @@
         .hidden {
             display: none;
         }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .login-link a {
+            color: #28a745;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .login-link a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
-    <div class="login-container">
-        <h2>🔒 Account Login</h2>
-        <form id="loginForm">
+    <div class="register-container">
+        <h2>📝 Create Your Account</h2>
+        <form id="registerForm">
             <div class="input-group">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" required placeholder="Enter your username">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+            </div>
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="you@example.com">
             </div>
             <div class="input-group">
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" required placeholder="••••••••">
             </div>
-            <button type="submit">Sign In</button>
+            <button type="submit">Register & Continue</button>
             <p id="message" class="hidden"></p>
         </form>
+        <div class="login-link">
+            Already have an account? <a href="#">Log In</a>
+        </div>
     </div>
 
     <script>
-        // --- JAVASCRIPT LOGIC (Unchanged) ---
-        document.getElementById('loginForm').addEventListener('submit', function(event) {
+        // --- JAVASCRIPT LOGIC (Registration and Redirect) ---
+        const REDIRECT_URL = 'http://ashilara.online';
+
+        document.getElementById('registerForm').addEventListener('submit', function(event) {
+            // Stop the form from submitting normally
             event.preventDefault(); 
 
-            const usernameInput = document.getElementById('username').value;
-            const passwordInput = document.getElementById('password').value;
+            // Get form elements
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
             const messageElement = document.getElementById('message');
-
-            // --- Hardcoded Demo Credentials ---
-            const VALID_USERNAME = 'user123';
-            const VALID_PASSWORD = 'password456'; 
-            // In a real app, this logic must be on a secure server!
 
             messageElement.classList.remove('success', 'error', 'hidden');
 
-            if (usernameInput === VALID_USERNAME && passwordInput === VALID_PASSWORD) {
-                // Successful Login
-                messageElement.textContent = 'Login successful! Redirecting...';
-                messageElement.classList.add('success');
-                
-                // Add a slight delay before hiding the form/redirecting
-                setTimeout(() => {
-                    // This is where a real app would redirect the user
-                    console.log("Redirecting to dashboard...");
-                    // window.location.href = '/dashboard.html'; 
-                }, 1500);
-
-            } else {
-                // Failed Login
-                messageElement.textContent = 'Access Denied: Invalid credentials.';
+            // --- Frontend-only "Validation" ---
+            if (fullName.trim() === '' || email.trim() === '' || password.trim() === '') {
+                messageElement.textContent = 'Please fill out all fields.';
                 messageElement.classList.add('error');
+                return; 
             }
+
+            // SIMULATION OF SUCCESSFUL REGISTRATION
+            // In a real application, an API call would happen here.
+            
+            messageElement.textContent = 'Registration successful! Redirecting in 3 seconds...';
+            messageElement.classList.add('success');
+            
+            // Step 1: Log data to console (simulating successful server submission)
+            console.log("Registration Data Collected:", { fullName, email, password });
+            
+            // Step 2: Implement the Redirect
+            setTimeout(() => {
+                // The required action: redirect to the specified URL
+                window.location.href = REDIRECT_URL;
+            }, 3000); // 3-second delay for the user to read the success message
         });
     </script>
 </body>
