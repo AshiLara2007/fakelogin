@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Login Page</title>
+    
+    <style>
+        /* --- CSS STYLES --- */
+        
+        /* 1. BACKGROUND IMAGE & OVERLAY */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            
+            /* Background Image Setup */
+            background-image: url('https://images.unsplash.com/photo-1517457210348-180778db177d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzMDAzMjh8MHwxfHNlYXJjaHwxfHxjaXR5JTIwbmV0d29ya3xlbnwwfHx8fDE3MDkwMjcyMDh8MA&ixlib=rb-4.0.3&q=80&w=1920'); 
+            background-size: cover;
+            background-position: center;
+            position: relative; /* Needed for the overlay */
+        }
+        
+        /* Background Overlay for readability */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4); /* Dark transparency */
+            z-index: 1; /* Place overlay behind the login box */
+        }
+
+        /* 2. LOGIN BOX ENHANCEMENTS */
+        .login-container {
+            background-color: rgba(255, 255, 255, 0.95); /* Slightly transparent white box */
+            padding: 40px;
+            border-radius: 12px; /* Smoother corners */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); /* Stronger shadow */
+            width: 320px;
+            z-index: 2; /* Ensure login box is above the overlay */
+            transform: translateY(0);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #1a1a1a;
+            font-size: 24px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box; 
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-1px);
+        }
+
+        /* 3. MESSAGE STYLES */
+        #message {
+            text-align: center;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>🔒 Account Login</h2>
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required placeholder="Enter your username">
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="••••••••">
+            </div>
+            <button type="submit">Sign In</button>
+            <p id="message" class="hidden"></p>
+        </form>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC (Unchanged) ---
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const usernameInput = document.getElementById('username').value;
+            const passwordInput = document.getElementById('password').value;
+            const messageElement = document.getElementById('message');
+
+            // --- Hardcoded Demo Credentials ---
+            const VALID_USERNAME = 'user123';
+            const VALID_PASSWORD = 'password456'; 
+            // In a real app, this logic must be on a secure server!
+
+            messageElement.classList.remove('success', 'error', 'hidden');
+
+            if (usernameInput === VALID_USERNAME && passwordInput === VALID_PASSWORD) {
+                // Successful Login
+                messageElement.textContent = 'Login successful! Redirecting...';
+                messageElement.classList.add('success');
+                
+                // Add a slight delay before hiding the form/redirecting
+                setTimeout(() => {
+                    // This is where a real app would redirect the user
+                    console.log("Redirecting to dashboard...");
+                    // window.location.href = '/dashboard.html'; 
+                }, 1500);
+
+            } else {
+                // Failed Login
+                messageElement.textContent = 'Access Denied: Invalid credentials.';
+                messageElement.classList.add('error');
+            }
+        });
+    </script>
+</body>
+</html>
